@@ -6,6 +6,28 @@ node_modules/
 dist/
 build/
 
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+*.egg
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
 # IDE
 .vscode/
 .idea/
@@ -13,9 +35,15 @@ build/
 # Logs
 *.log
 tmp/
-npm-debug.log* 
-src/*/logs/*
+npm-debug.log*
+logs/
+node/src/*/logs/*
+python/logs/
 
 # Mac specific
 .DS_Store
 repomix-output.xml
+
+# uv
+.python-version
+uv.lock
