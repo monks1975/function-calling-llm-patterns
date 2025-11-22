@@ -1,5 +1,9 @@
-// ~/src/core/ai/index.ts
-// Barrel file for AI module exports
+/**
+ * @fileoverview AI Module Exports
+ *
+ * Core AI generation functionality including the main AiGenerate class
+ * and error types.
+ */
 
-export * from './ai';
-export * from './errors';
+export { AiGenerate } from './ai.js';
+export { AiError, ContentModerationError } from './errors.js';

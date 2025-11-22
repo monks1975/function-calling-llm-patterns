@@ -1,35 +1,86 @@
 {
-  "name": "openai-node-tool-calls",
-  "version": "1.0.0",
-  "main": "index.js",
+  "name": "llm-function-calling-patterns",
+  "version": "2.0.0",
+  "description": "Production-ready implementations of LLM function calling patterns (ReAct, ReWOO) with TypeScript",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./react": {
+      "import": "./dist/react/index.js",
+      "types": "./dist/react/index.d.ts"
+    },
+    "./rewoo": {
+      "import": "./dist/rewoo/index.js",
+      "types": "./dist/rewoo/index.d.ts"
+    },
+    "./config": {
+      "import": "./dist/config/index.js",
+      "types": "./dist/config/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "react-cli": "ts-node src/react/cli.ts",
-    "rewoo-cli": "ts-node src/rewoo/cli.ts",
-    "docs:files": "tree . -I \"node_modules\" -I \"dist\" -I \"FILES.txt\" > FILES.txt",
-    "docs:llm": "repomix . --output docs/rewoo-code.xml --include \"src/rewoo/**/*\" && repomix . --output docs/core-code.xml --include \"src/core/**/*\" && repomix . --output docs/react-code.xml --include \"src/react/**/*\"",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "react-cli": "vite-node src/react/cli.ts",
+    "rewoo-cli": "vite-node src/rewoo/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "docs:files": "tree . -I \"node_modules\" -I \"dist\" -I \"FILES.txt\" > FILES.txt",
+    "docs:llm": "repomix . --output docs/rewoo-code.xml --include \"src/rewoo/**/*\" && repomix . --output docs/core-code.xml --include \"src/core/**/*\" && repomix . --output docs/react-code.xml --include \"src/react/**/*\"",
+    "clean": "rm -rf dist coverage",
+    "prepublishOnly": "npm run build"
   },
-  "keywords": [],
+  "keywords": [
+    "llm",
+    "function-calling",
+    "ai",
+    "react-pattern",
+    "rewoo",
+    "openai",
+    "anthropic",
+    "typescript",
+    "tool-use"
+  ],
   "author": "",
-  "license": "ISC",
-  "description": "",
+  "license": "MIT",
   "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
     "@types/js-yaml": "^4.0.9",
-    "@types/node": "^22.13.16",
+    "@types/node": "^22.15.0",
     "@types/pg": "^8.11.11",
-    "mkdirp": "^3.0.1",
-    "pino": "^9.6.0",
+    "@typescript-eslint/eslint-plugin": "^8.32.0",
+    "@typescript-eslint/parser": "^8.32.0",
+    "@vitest/coverage-v8": "^3.1.1",
+    "@vitest/ui": "^3.1.1",
+    "eslint": "^9.27.0",
     "pino-pretty": "^13.0.0",
-    "ts-node": "^10.9.2",
-    "ts-node-dev": "^2.0.0",
-    "typescript": "^5.8.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-node": "^3.1.1",
     "vitest": "^3.1.1"
   },
   "dependencies": {
-    "@types/cors": "^2.8.17",
-    "@types/express": "^5.0.1",
     "ansis": "^3.17.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
@@ -40,6 +91,7 @@
     "mathjs": "^14.4.0",
     "openai": "^4.91.0",
     "pg": "^8.14.1",
+    "pino": "^9.6.0",
     "rxjs": "^7.8.2",
     "uuid": "^11.1.0",
     "zod": "^3.24.2",

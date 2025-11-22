@@ -1,8 +1,17 @@
-// ~/src/core/index.ts
-// Barrel file for core module exports
+/**
+ * @fileoverview Core Module Exports
+ *
+ * Main exports for the core functionality including AI generation,
+ * database integration, and services.
+ *
+ * @example
+ * ```typescript
+ * import { AiGenerate, AiError } from 'llm-function-calling-patterns/core';
+ * ```
+ */
 
-export { AiGenerate } from './ai';
-export { AiError, ContentModerationError } from './ai/errors';
-export * from './types';
-export * from './db';
-export * from './services/index';
+export { AiGenerate } from './ai/index.js';
+export { AiError, ContentModerationError } from './ai/errors.js';
+export type * from './types/index.js';
+export * from './db/index.js';
+export * from './services/index.js';
