@@ -1,4 +1,7 @@
-// ~/src/core/db/index.ts
-// Barrel file for database module exports
+/**
+ * @fileoverview Database Module Exports
+ *
+ * PostgreSQL database integration for storing embeddings and solutions.
+ */
 
-export * from './postgres';
+export * from './postgres.js';

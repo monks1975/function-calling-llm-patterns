@@ -1,5 +1,8 @@
-// ~/src/core/services/index.ts
-// Barrel file for services module exports
+/**
+ * @fileoverview Services Module Exports
+ *
+ * Business logic services for RAG and memory management.
+ */
 
-export * from './rag.service';
-export * from './memory_service';
+export * from './rag.service.js';
+export * from './memory_service.js';
